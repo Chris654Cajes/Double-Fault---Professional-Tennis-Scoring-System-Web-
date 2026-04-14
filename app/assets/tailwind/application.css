@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Custom styles for Double Fault Tennis Scoring */
+.score-display {
+  @apply text-6xl font-bold text-center py-8;
+}
+
+.game-display {
+  @apply text-4xl font-semibold text-center py-4;
+}
+
+.set-display {
+  @apply text-2xl font-medium text-center py-2;
+}
+
+.player-button {
+  @apply bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-lg transition-all transform hover:scale-105 shadow-lg;
+}
+
+.player-button:disabled {
+  @apply bg-gray-400 hover:bg-gray-400 cursor-not-allowed transform-none;
+}
+
+.control-button {
+  @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded transition-colors shadow;
+}
+
+.danger-button {
+  @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded transition-colors shadow;
+}
+
+.score-card {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700;
+}
+
+.tennis-court {
+  @apply bg-gradient-to-b from-green-50 to-green-100 dark:from-green-900 dark:to-green-800 rounded-lg p-8;
+}
+
+.stopwatch-display {
+  @apply text-5xl font-mono font-bold text-center py-4 text-gray-800 dark:text-gray-200;
+}
+
+.stopwatch-controls {
+  @apply flex justify-center space-x-4 mt-6;
+}
+
+/* Dark mode specific styles */
+.dark {
+  color-scheme: dark;
+}
+
+/* Tennis court lines effect */
+.court-lines {
+  background-image: 
+    linear-gradient(90deg, transparent 49.5%, white 49.5%, white 50.5%, transparent 50.5%),
+    linear-gradient(0deg, transparent 49.5%, white 49.5%, white 50.5%, transparent 50.5%);
+  background-size: 100px 100px;
+  opacity: 0.3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .score-display {
+    @apply text-4xl;
+  }
+  
+  .game-display {
+    @apply text-3xl;
+  }
+  
+  .set-display {
+    @apply text-xl;
+  }
+  
+  .player-button {
+    @apply py-3 px-6 text-lg;
+  }
+}
+
+/* Animation for score updates */
+@keyframes scoreUpdate {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.score-update {
+  animation: scoreUpdate 0.3s ease-in-out;
+}
+
+/* Tennis ball animation */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+.tennis-ball {
+  animation: bounce 2s infinite;
+}

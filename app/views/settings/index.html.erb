@@ -1,0 +1,193 @@
+<div class="max-w-4xl mx-auto">
+  <!-- Header -->
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-2">
+      <i class="fas fa-cog mr-3"></i>Settings
+    </h1>
+    <p class="text-gray-600 dark:text-gray-300">Customize your Double Fault experience</p>
+  </div>
+
+  <!-- Theme Settings -->
+  <div class="score-card mb-6">
+    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+      <i class="fas fa-palette mr-2"></i>Appearance
+    </h2>
+    
+    <div class="space-y-6">
+      <!-- Theme Selection -->
+      <div>
+        <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Theme Selection</h3>
+        
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- Light Theme -->
+          <%= form_with(url: settings_theme_path, method: :post, data: { turbo: true }) do |f| %>
+            <%= hidden_field_tag :theme, 'light' %>
+            <button type="submit" class="w-full p-6 border-2 rounded-lg transition-all hover:shadow-lg
+                     <%= @current_theme == 'light' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-300 dark:border-gray-600' %>">
+              <div class="text-center">
+                <i class="fas fa-sun text-4xl text-yellow-500 mb-3"></i>
+                <h4 class="text-lg font-semibold text-gray-800 dark:text-white">Light Theme</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Bright and clean interface</p>
+                <% if @current_theme == 'light' %>
+                  <span class="inline-block mt-3 bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
+                    <i class="fas fa-check mr-1"></i>Current
+                  </span>
+                <% end %>
+              </div>
+            </button>
+          <% end %>
+
+          <!-- Dark Theme -->
+          <%= form_with(url: settings_theme_path, method: :post, data: { turbo: true }) do |f| %>
+            <%= hidden_field_tag :theme, 'dark' %>
+            <button type="submit" class="w-full p-6 border-2 rounded-lg transition-all hover:shadow-lg
+                     <%= @current_theme == 'dark' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-300 dark:border-gray-600' %>">
+              <div class="text-center">
+                <i class="fas fa-moon text-4xl text-blue-400 mb-3"></i>
+                <h4 class="text-lg font-semibold text-gray-800 dark:text-white">Dark Theme</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Easy on the eyes in low light</p>
+                <% if @current_theme == 'dark' %>
+                  <span class="inline-block mt-3 bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
+                    <i class="fas fa-check mr-1"></i>Current
+                  </span>
+                <% end %>
+              </div>
+            </button>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Theme Preview -->
+      <div>
+        <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Theme Preview</h3>
+        <div class="border-2 border-gray-300 dark:border-gray-600 rounded-lg p-4">
+          <div class="bg-white dark:bg-gray-800 rounded p-4">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-gray-800 dark:text-white font-semibold">Sample Score</span>
+              <span class="text-green-600 dark:text-green-400 font-bold">15 - 30</span>
+            </div>
+            <div class="flex space-x-2">
+              <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition-colors">
+                Player 1 Point
+              </button>
+              <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition-colors">
+                Player 2 Point
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Information -->
+  <div class="score-card mb-6">
+    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+      <i class="fas fa-info-circle mr-2"></i>About Double Fault
+    </h2>
+    
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">Features</h3>
+        <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+          <li class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            Professional tennis scoring system
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            Built-in match stopwatch
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            Light and dark themes
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            Responsive design for all devices
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+            Real-time score updates
+          </li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">System Info</h3>
+        <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+          <li class="flex items-center">
+            <i class="fas fa-code text-blue-500 mr-2"></i>
+            Built with Ruby on Rails
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-paint-brush text-purple-500 mr-2"></i>
+            Styled with Tailwind CSS
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-rocket text-orange-500 mr-2"></i>
+            Powered by Hotwire Turbo
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-database text-indigo-500 mr-2"></i>
+            SQLite database
+          </li>
+          <li class="flex items-center">
+            <i class="fas fa-mobile-alt text-green-500 mr-2"></i>
+            Mobile-optimized interface
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="score-card">
+    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+      <i class="fas fa-bolt mr-2"></i>Quick Actions
+    </h2>
+    
+    <div class="flex flex-wrap gap-4">
+      <%= link_to "Go to Scoreboard", tennis_path, 
+          class: "control-button inline-flex items-center" do %>
+        <i class="fas fa-tennis-ball mr-2"></i>
+        Scoreboard
+      <% end %>
+      
+      <%= link_to "Reset Match", tennis_reset_match_path, 
+          method: :post, 
+          data: { 
+            turbo: true,
+            confirm: "Are you sure you want to reset the current match?" 
+          },
+          class: "danger-button inline-flex items-center" do %>
+        <i class="fas fa-redo mr-2"></i>
+        Reset Match
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Help Section -->
+  <div class="score-card mt-6">
+    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+      <i class="fas fa-question-circle mr-2"></i>Help & Support
+    </h2>
+    
+    <div class="prose prose-gray dark:prose-invert max-w-none">
+      <p class="text-gray-600 dark:text-gray-400">
+        Double Fault is a professional tennis scoring system designed for players, coaches, and fans. 
+        The app follows official tennis scoring rules and provides an intuitive interface for tracking matches.
+      </p>
+      
+      <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+        <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Quick Tips:</h4>
+        <ul class="text-sm text-blue-700 dark:text-blue-300 space-y-1">
+          <li>Click "Point Won" buttons to update scores</li>
+          <li>Use the stopwatch to track match duration</li>
+          <li>Switch between light and dark themes for comfort</li>
+          <li>View the rules section for scoring explanations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

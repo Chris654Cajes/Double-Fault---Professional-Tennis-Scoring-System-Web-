@@ -1,0 +1,250 @@
+<div class="max-w-6xl mx-auto">
+  <!-- Header with Tennis Court Theme -->
+  <div class="mb-8">
+    <div class="text-center">
+      <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-2">Double Fault</h1>
+      <p class="text-gray-600 dark:text-gray-300">Professional Tennis Scoring System</p>
+      <div class="mt-4 flex justify-center space-x-4">
+        <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+          <%= @match.match_status == 'in_progress' ? 'Match in Progress' : 'Match Completed' %>
+        </span>
+        <% if @match.match_status == 'completed' %>
+          <span class="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+            Winner: <%= @match.winner %>
+          </span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stopwatch Section -->
+  <div class="score-card mb-6">
+    <div class="text-center">
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+        <i class="fas fa-stopwatch mr-2"></i>Match Timer
+      </h2>
+      <div id="stopwatch" class="stopwatch-display">00:00:00</div>
+      <div class="stopwatch-controls">
+        <button id="start-stopwatch" class="control-button">
+          <i class="fas fa-play mr-2"></i>Start
+        </button>
+        <button id="pause-stopwatch" class="control-button">
+          <i class="fas fa-pause mr-2"></i>Pause
+        </button>
+        <button id="reset-stopwatch" class="danger-button">
+          <i class="fas fa-redo mr-2"></i>Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Display Section -->
+  <div class="grid md:grid-cols-2 gap-6 mb-8">
+    <!-- Player 1 -->
+    <div class="score-card">
+      <div class="text-center">
+        <div class="flex items-center justify-center mb-4">
+          <i class="fas fa-user text-3xl text-blue-600 mr-3"></i>
+          <h3 class="text-2xl font-bold text-gray-800 dark:text-white">Player 1</h3>
+        </div>
+        
+        <div class="mb-6">
+          <div class="set-display text-blue-600 dark:text-blue-400">
+            Sets: <%= @match.player1_sets %>
+          </div>
+          <div class="game-display text-blue-500 dark:text-blue-300">
+            Games: <%= @match.player1_games %>
+          </div>
+          <div class="score-display text-blue-700 dark:text-blue-200" id="player1-score">
+            <%= @match.player1_score %>
+          </div>
+        </div>
+
+        <%= form_with(url: tennis_score_path, method: :post, data: { turbo: true }) do |f| %>
+          <%= hidden_field_tag :player, 'player1' %>
+          <%= f.submit "Point Won", class: "player-button w-full", 
+              disabled: @match.match_status == 'completed' %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Player 2 -->
+    <div class="score-card">
+      <div class="text-center">
+        <div class="flex items-center justify-center mb-4">
+          <i class="fas fa-user text-3xl text-red-600 mr-3"></i>
+          <h3 class="text-2xl font-bold text-gray-800 dark:text-white">Player 2</h3>
+        </div>
+        
+        <div class="mb-6">
+          <div class="set-display text-red-600 dark:text-red-400">
+            Sets: <%= @match.player2_sets %>
+          </div>
+          <div class="game-display text-red-500 dark:text-red-300">
+            Games: <%= @match.player2_games %>
+          </div>
+          <div class="score-display text-red-700 dark:text-red-200" id="player2-score">
+            <%= @match.player2_score %>
+          </div>
+        </div>
+
+        <%= form_with(url: tennis_score_path, method: :post, data: { turbo: true }) do |f| %>
+          <%= hidden_field_tag :player, 'player2' %>
+          <%= f.submit "Point Won", class: "player-button w-full", 
+              disabled: @match.match_status == 'completed' %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Match Controls -->
+  <div class="score-card">
+    <div class="flex flex-wrap justify-center gap-4">
+      <%= form_with(url: tennis_new_game_path, method: :post, data: { turbo: true }) do |f| %>
+        <%= f.submit "New Game", class: "control-button", 
+            disabled: @match.match_status == 'completed' %>
+      <% end %>
+      
+      <%= form_with(url: tennis_reset_match_path, method: :post, data: { turbo: true }) do |f| %>
+        <%= f.submit "Reset Match", class: "danger-button" %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Tennis Rules Section -->
+  <div class="score-card mt-8">
+    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+      <i class="fas fa-book mr-2"></i>Tennis Scoring Rules
+    </h2>
+    
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">Point System</h3>
+        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+          <li>0 points = "0"</li>
+          <li>1st point = "15"</li>
+          <li>2nd point = "30"</li>
+          <li>3rd point = "40"</li>
+          <li>4th point = Game (if opponent has less than 40)</li>
+          <li>Deuce = Both players have 40</li>
+          <li>Advantage = One point ahead after deuce</li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">Game & Set Rules</h3>
+        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+          <li>First to 6 games wins a set</li>
+          <li>Must win by 2 games (6-4, 7-5, etc.)</li>
+          <li>Tiebreak at 6-6 games</li>
+          <li>Match is best of 3 sets</li>
+          <li>First to 2 sets wins the match</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Server Information -->
+  <div class="score-card mt-3">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center">
+        <i class="fas fa-tennis-ball text-green-600 dark:text-green-400 text-2xl mr-3 tennis-ball"></i>
+        <div>
+          <p class="text-sm text-gray-600 dark:text-gray-400">Current Server</p>
+          <p class="text-lg font-semibold text-gray-800 dark:text-white">
+            <%= @match.current_server == 'player1' ? 'Player 1' : 'Player 2' %>
+          </p>
+        </div>
+      </div>
+      
+      <div class="text-right">
+        <p class="text-sm text-gray-600 dark:text-gray-400">Serving Side</p>
+        <p class="text-lg font-semibold text-gray-800 dark:text-white capitalize">
+          <%= @match.serving_side %> Court
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript for Stopwatch and Theme Toggle -->
+<script>
+  // Stopwatch functionality
+  let stopwatchInterval;
+  let stopwatchTime = 0;
+  let isRunning = false;
+
+  function updateStopwatchDisplay() {
+    const hours = Math.floor(stopwatchTime / 3600);
+    const minutes = Math.floor((stopwatchTime % 3600) / 60);
+    const seconds = stopwatchTime % 60;
+    
+    const display = 
+      String(hours).padStart(2, '0') + ':' +
+      String(minutes).padStart(2, '0') + ':' +
+      String(seconds).padStart(2, '0');
+    
+    document.getElementById('stopwatch').textContent = display;
+  }
+
+  document.getElementById('start-stopwatch').addEventListener('click', function() {
+    if (!isRunning) {
+      stopwatchInterval = setInterval(function() {
+        stopwatchTime++;
+        updateStopwatchDisplay();
+      }, 1000);
+      isRunning = true;
+      this.innerHTML = '<i class="fas fa-pause mr-2"></i>Pause';
+    } else {
+      clearInterval(stopwatchInterval);
+      isRunning = false;
+      this.innerHTML = '<i class="fas fa-play mr-2"></i>Start';
+    }
+  });
+
+  document.getElementById('pause-stopwatch').addEventListener('click', function() {
+    if (isRunning) {
+      clearInterval(stopwatchInterval);
+      isRunning = false;
+      document.getElementById('start-stopwatch').innerHTML = '<i class="fas fa-play mr-2"></i>Start';
+    }
+  });
+
+  document.getElementById('reset-stopwatch').addEventListener('click', function() {
+    clearInterval(stopwatchInterval);
+    stopwatchTime = 0;
+    isRunning = false;
+    updateStopwatchDisplay();
+    document.getElementById('start-stopwatch').innerHTML = '<i class="fas fa-play mr-2"></i>Start';
+  });
+
+  // Theme toggle functionality
+  document.getElementById('theme-toggle').addEventListener('click', function() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    html.setAttribute('data-theme', newTheme);
+    
+    // Update theme cookie via fetch
+    fetch('/settings/theme', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+      },
+      body: `theme=${newTheme}`
+    });
+  });
+
+  // Add score update animations
+  document.addEventListener('turbo:submit-end', function() {
+    const scoreElements = document.querySelectorAll('.score-display');
+    scoreElements.forEach(element => {
+      element.classList.add('score-update');
+      setTimeout(() => {
+        element.classList.remove('score-update');
+      }, 300);
+    });
+  });
+</script>

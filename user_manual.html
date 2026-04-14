@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html data-theme="light">
+<head>
+    <title>Double Fault - User Manual</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom styles matching the app */
+        .score-card {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .player-button {
+            background-color: #16a34a;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .player-button:hover {
+            background-color: #15803d;
+        }
+        
+        .control-button {
+            background-color: #2563eb;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .control-button:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .danger-button {
+            background-color: #dc2626;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .danger-button:hover {
+            background-color: #b91c1c;
+        }
+        
+        .score-display {
+            font-size: 3.75rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .game-display {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .set-display {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stopwatch-display {
+            font-size: 2.25rem;
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+            background-color: #f3f4f6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            border: 1px solid #d1d5db;
+        }
+        
+        .tennis-ball {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .screenshot {
+            border-radius: 0.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 2px solid #d1d5db;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        /* Table of Contents */
+        .toc {
+            position: sticky;
+            top: 1rem;
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .toc ul.space-y-1 > * + * {
+            margin-top: 0.25rem;
+        }
+        
+        .toc a {
+            color: #2563eb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .toc a:hover {
+            color: #1d4ed8;
+        }
+        
+        /* Print styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .screenshot {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+        
+        /* Dark theme support (kept for compatibility but simplified) */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1f2937;
+                color: #f3f4f6;
+            }
+            
+            .score-card {
+                background-color: #1f2937;
+                color: #f9fafb;
+                border-color: #374151;
+            }
+            
+            h1, h2, h3, h4, h5, h6 {
+                color: #f9fafb;
+            }
+            
+            p, span, div, li, td, th {
+                color: #e5e7eb;
+            }
+            
+            .player-button {
+                background-color: #22c55e;
+            }
+            
+            .control-button {
+                background-color: #3b82f6;
+            }
+            
+            .danger-button {
+                background-color: #ef4444;
+            }
+            
+            .stopwatch-display {
+                background-color: #374151;
+                color: #f9fafb;
+                border-color: #4b5563;
+            }
+            
+            .toc {
+                background-color: #1f2937;
+                border-color: #374151;
+            }
+            
+            .feature-card {
+                background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+                border-color: #374151;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <!-- Navigation Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md no-print">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-tennis-ball text-green-600 dark:text-green-400 text-2xl tennis-ball"></i>
+                <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Double Fault User Manual</h1>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid lg:grid-cols-4 gap-8">
+            <!-- Enhanced Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="toc no-print bg-gradient-to-br from-green-50 to-blue-50 dark:from-gray-800 dark:to-gray-700 rounded-xl shadow-xl p-6 border border-green-200 dark:border-gray-600">
+                    <!-- Sidebar Header -->
+                    <div class="text-center mb-6">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-blue-600 rounded-full mb-3">
+                            <i class="fas fa-book text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">
+                            Navigation Guide
+                        </h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Quick access to all sections
+                        </p>
+                    </div>
+                    
+                    <!-- Navigation Stats -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-lg p-3 text-center border border-gray-200 dark:border-gray-600">
+                            <div class="text-2xl font-bold text-green-600 dark:text-green-400">10</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">Sections</div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-lg p-3 text-center border border-gray-200 dark:border-gray-600">
+                            <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">1</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">Manual</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Links -->
+                    <div class="space-y-2">
+                        <div class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+                            Contents
+                        </div>
+                        <ul class="space-y-1">
+                            <li>
+                                <a href="#overview" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-book text-green-600 dark:text-green-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Overview</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#getting-started" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-rocket text-blue-600 dark:text-blue-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Getting Started</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#interface-tour" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-eye text-purple-600 dark:text-purple-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Interface Tour</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#scoring" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-trophy text-yellow-600 dark:text-yellow-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Scoring</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#match-controls" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-sliders-h text-indigo-600 dark:text-indigo-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Match Controls</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#timer" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-stopwatch text-red-600 dark:text-red-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Match Timer</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#tennis-rules" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-book-open text-cyan-600 dark:text-cyan-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Tennis Rules</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#features" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-star text-orange-600 dark:text-orange-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Key Features</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#troubleshooting" class="flex items-center p-2 rounded-lg hover:bg-green-100 dark:hover:bg-gray-700 transition-colors group">
+                                    <i class="fas fa-wrench text-gray-600 dark:text-gray-400 mr-3 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">Troubleshooting</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Footer Info -->
+                    <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-600">
+                        <div class="flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Version 1.0
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="lg:col-span-3">
+                <!-- Overview Section -->
+                <section id="overview" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-book mr-3"></i>Overview
+                        </h2>
+                        
+                        <div class="prose max-w-none dark:prose-invert">
+                            <p class="text-lg mb-4">
+                                <strong>Double Fault</strong> is a professional tennis scoring system that provides real-time match tracking, 
+                                instant theme switching, and a modern user interface. Built with Ruby on Rails and designed for 
+                                both desktop and mobile devices, it offers the complete tennis scoring experience.
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mt-8">
+                                <div class="feature-card">
+                                    <h3 class="text-xl font-bold mb-3 text-gray-800 dark:text-white">
+                                        <i class="fas fa-bullseye text-green-600 mr-2"></i>Core Features
+                                    </h3>
+                                    <ul class="space-y-2">
+                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Real-time tennis scoring</li>
+                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Professional tennis rules</li>
+                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Match management</li>
+                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Server tracking</li>
+                                        <li><i class="fas fa-check text-green-500 mr-2"></i>Match history</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="feature-card">
+                                    <h3 class="text-xl font-bold mb-3 text-gray-800 dark:text-white">
+                                        <i class="fas fa-palette text-blue-600 mr-2"></i>User Experience
+                                    </h3>
+                                    <ul class="space-y-2">
+                                        <li><i class="fas fa-check text-blue-500 mr-2"></i>Instant theme switching</li>
+                                        <li><i class="fas fa-check text-blue-500 mr-2"></i>Responsive design</li>
+                                        <li><i class="fas fa-check text-blue-500 mr-2"></i>Modern UI</li>
+                                        <li><i class="fas fa-check text-blue-500 mr-2"></i>Accessibility support</li>
+                                        <li><i class="fas fa-check text-blue-500 mr-2"></i>Smooth animations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Getting Started Section -->
+                <section id="getting-started" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-rocket mr-3"></i>Getting Started
+                        </h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">
+                                    <i class="fas fa-play text-green-600 mr-2"></i>Starting the Application
+                                </h3>
+                                <ol class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-400">
+                                    <li>Navigate to the application URL in your web browser</li>
+                                    <li>The main scoring interface will load automatically</li>
+                                    <li>A new match is ready to begin immediately</li>
+                                </ol>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">
+                                    <i class="fas fa-mobile-alt text-blue-600 mr-2"></i>Device Compatibility
+                                </h3>
+                                <p class="text-gray-600 dark:text-gray-400 mb-4">
+                                    Double Fault works seamlessly across all devices:
+                                </p>
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <i class="fas fa-desktop text-3xl text-gray-600 dark:text-gray-300 mb-2"></i>
+                                        <p class="font-semibold">Desktop</p>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Full experience</p>
+                                    </div>
+                                    <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <i class="fas fa-tablet-alt text-3xl text-gray-600 dark:text-gray-300 mb-2"></i>
+                                        <p class="font-semibold">Tablet</p>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Touch optimized</p>
+                                    </div>
+                                    <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <i class="fas fa-mobile text-3xl text-gray-600 dark:text-gray-300 mb-2"></i>
+                                        <p class="font-semibold">Mobile</p>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Compact interface</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interface Tour Section -->
+                <section id="interface-tour" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-eye mr-3"></i>Interface Tour
+                        </h2>
+                        
+                        <div class="space-y-8">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-white">
+                                    <i class="fas fa-sun text-yellow-500 mr-2"></i>Light Theme Interface
+                                </h3>
+                                <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI2Y5ZmFmYiIvPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI4MDAiIGhlaWdodD0iODAiIGZpbGw9IiNmZmZmZmYiLz4KICA8dGV4dCB4PSI0MCIgeT0iNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzExMTgyNyI+RG91YmxlIEZhdWx0PC90ZXh0PgogIDxjaXJjbGUgY3g9IjcyMCIgY3k9IjQwIiByPSIxNSIgZmlsbD0iI2Y1ZjVmNiIvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IiMxMTE4MjciPk1hdGNoIGluIFByb2dyZXNzPC90ZXh0PgogIDxyZWN0IHg9IjEwMCIgeT0iMjAwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTVlN2ViIi8+CiAgPHJlY3QgeD0iNDUwIiB5PSIyMDAiIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNlNWU3ZWIiLz4KICA8dGV4dCB4PSIyMjUiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMjU2M2ViIj5QbGF5ZXIgMTwvdGV4dD4KICA8dGV4dCB4PSI1NzUiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjZGMyNjI2Ij5QbGF5ZXIgMjwvdGV4dD4KICA8dGV4dCB4PSIyMjUiIHk9IjMwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjQ4IiBmaWxsPSIjMjU2M2ViIj4wPC90ZXh0PgogIDx0ZXh0IHg9IjU3NSIgeT0iMzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDgiIGZpbGw9IiNkYzI2MjYiPjA8L3RleHQ+CiAgPHJlY3QgeD0iMTUwIiB5PSIzNTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNDAiIGZpbGw9IiMxNmEzNGEiLz4KICA8cmVjdCB4PSI1MDAiIHk9IjM1MCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzE2YTM0YSIvPgogIDx0ZXh0IHg9IjIyNSIgeT0iMzc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5Qb2ludCBXb248L3RleHQ+CiAgPHRleHQgeD0iNTc1IiB5PSIzNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0id2hpdGUiPlBvaW50IFdvbjwvdGV4dD4KPC9zdmc+" 
+                                         alt="Light Theme Interface" 
+                                         class="screenshot w-full">
+                                </div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                                    The light theme provides a clean, bright interface perfect for daytime use with excellent readability.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-white">
+                                    <i class="fas fa-moon text-blue-400 mr-2"></i>Dark Theme Interface
+                                </h3>
+                                <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iIzFmMjkzNyIvPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI4MDAiIGhlaWdodD0iODAiIGZpbGw9IiMzNzQxNTEiLz4KICA8dGV4dCB4PSI0MCIgeT0iNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2Y5ZmFmYiI+RG91YmxlIEZhdWx0PC90ZXh0PgogIDxjaXJjbGUgY3g9IjcyMCIgY3k9IjQwIiByPSIxNSIgZmlsbD0iIzQ3NTU2MyIvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IiNmOWZhZmIiPk1hdGNoIGluIFByb2dyZXNzPC90ZXh0PgogIDxyZWN0IHg9IjEwMCIgeT0iMjAwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzFmMjkzNyIgc3Ryb2tlPSIjMzc0MTUxIi8+CiAgPHJlY3QgeD0iNDUwIiB5PSIyMDAiIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMWYyOTM3IiBzdHJva2U9IiMzNzQxNTEiLz4KICA8dGV4dCB4PSIyMjUiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjM2I4MmY2Ij5QbGF5ZXIgMTwvdGV4dD4KICA8dGV4dCB4PSI1NzUiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjZWY0NDQ0Ij5QbGF5ZXIgMjwvdGV4dD4KICA8dGV4dCB4PSIyMjUiIHk9IjMwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjQ4IiBmaWxsPSIjM2I4MmY2Ij4wPC90ZXh0PgogIDx0ZXh0IHg9IjU3NSIgeT0iMzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDgiIGZpbGw9IiNlZjQ0NDQiPjA8L3RleHQ+CiAgPHJlY3QgeD0iMTUwIiB5PSIzNTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNDAiIGZpbGw9IiMyMmM1NWUiLz4KICA8cmVjdCB4PSI1MDAiIHk9IjM1MCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzIyYzU1ZSIvPgogIDx0ZXh0IHg9IjIyNSIgeT0iMzc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5Qb2ludCBXb248L3RleHQ+CiAgPHRleHQgeD0iNTc1IiB5PSIzNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0id2hpdGUiPlBvaW50IFdvbjwvdGV4dD4KPC9zdmc+" 
+                                         alt="Dark Theme Interface" 
+                                         class="screenshot w-full">
+                                </div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                                    The dark theme offers reduced eye strain for low-light environments with a modern, sleek appearance.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scoring Section -->
+                <section id="scoring" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-trophy mr-3"></i>Scoring a Match
+                        </h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-white">
+                                    <i class="fas fa-gamepad text-green-600 mr-2"></i>Basic Scoring
+                                </h3>
+                                <ol class="list-decimal list-inside space-y-3 text-gray-600 dark:text-gray-400">
+                                    <li>
+                                        <strong>Starting a Point:</strong> Click the green "Point Won" button for the player who won the point
+                                    </li>
+                                    <li>
+                                        <strong>Automatic Progression:</strong> The system automatically handles game, set, and match scoring
+                                    </li>
+                                    <li>
+                                        <strong>Score Display:</strong> Current scores are shown in real-time for both players
+                                    </li>
+                                    <li>
+                                        <strong>Match Completion:</strong> The match ends when a player wins 2 sets
+                                    </li>
+                                </ol>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-blue-50 dark:bg-gray-700 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-blue-800 dark:text-blue-300 mb-2">
+                                        <i class="fas fa-info-circle mr-2"></i>Point System
+                                    </h4>
+                                    <ul class="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                                        <li>0 points = "0"</li>
+                                        <li>1st point = "15"</li>
+                                        <li>2nd point = "30"</li>
+                                        <li>3rd point = "40"</li>
+                                        <li>4th point = Game (if leading)</li>
+                                        <li>40-40 = Deuce</li>
+                                        <li>After deuce = Advantage</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-green-50 dark:bg-gray-700 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-green-800 dark:text-green-300 mb-2">
+                                        <i class="fas fa-chart-line mr-2"></i>Game Progression
+                                    </h4>
+                                    <ul class="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                                        <li>First to 4 points wins a game</li>
+                                        <li>Must win by 2 points</li>
+                                        <li>First to 6 games wins a set</li>
+                                        <li>Must win by 2 games</li>
+                                        <li>Tiebreak at 6-6 games</li>
+                                        <li>Best of 3 sets wins match</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-yellow-50 dark:bg-gray-700 p-4 rounded-lg border-l-4 border-yellow-400">
+                                <h4 class="font-semibold text-yellow-800 dark:text-yellow-300 mb-2">
+                                    <i class="fas fa-lightbulb mr-2"></i>Pro Tip
+                                </h4>
+                                <p class="text-gray-700 dark:text-gray-300">
+                                    The server automatically alternates between players after each game, and the serving side 
+                                    (left/right court) switches after each point within a game.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Match Controls Section -->
+                <section id="match-controls" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-sliders-h mr-3"></i>Match Controls
+                        </h2>
+                        
+                        <div class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">
+                                        <i class="fas fa-plus-circle text-blue-600 mr-2"></i>New Game
+                                    </h3>
+                                    <p class="text-gray-600 dark:text-gray-400 mb-3">
+                                        Start a new game within the current set:
+                                    </p>
+                                    <ul class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400">
+                                        <li>Preserves current set scores</li>
+                                        <li>Resets point scores to 0-0</li>
+                                        <li>Alternates server automatically</li>
+                                        <li>Available during active matches</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">
+                                        <i class="fas fa-redo text-red-600 mr-2"></i>Reset Match
+                                    </h3>
+                                    <p class="text-gray-600 dark:text-gray-400 mb-3">
+                                        Completely reset the current match:
+                                    </p>
+                                    <ul class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400">
+                                        <li>Clears all scores and history</li>
+                                        <li>Starts a fresh match</li>
+                                        <li>Resets server to Player 1</li>
+                                        <li>Available at any time</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-red-50 dark:bg-gray-700 p-4 rounded-lg border-l-4 border-red-400">
+                                <h4 class="font-semibold text-red-800 dark:text-red-300 mb-2">
+                                    <i class="fas fa-exclamation-triangle mr-2"></i>Important Note
+                                </h4>
+                                <p class="text-gray-700 dark:text-gray-300">
+                                    Once a match is completed, scoring buttons are disabled. Use "Reset Match" to start a new match.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Timer Section -->
+                <section id="timer" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-stopwatch mr-3"></i>Match Timer
+                        </h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-white">
+                                    <i class="fas fa-clock text-blue-600 mr-2"></i>Timer Features
+                                </h3>
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <i class="fas fa-play text-2xl text-green-600 mb-2"></i>
+                                        <h4 class="font-semibold mb-1">Start</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Begin timing the match</p>
+                                    </div>
+                                    <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <i class="fas fa-pause text-2xl text-yellow-600 mb-2"></i>
+                                        <h4 class="font-semibold mb-1">Pause</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Temporarily stop timing</p>
+                                    </div>
+                                    <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <i class="fas fa-redo text-2xl text-red-600 mb-2"></i>
+                                        <h4 class="font-semibold mb-1">Reset</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Clear timer to 00:00:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 dark:text-blue-300 mb-2">
+                                    <i class="fas fa-info-circle mr-2"></i>Timer Usage
+                                </h4>
+                                <p class="text-gray-700 dark:text-gray-300">
+                                    The match timer operates independently of the scoring system. Use it to track the total 
+                                    duration of matches for training purposes or tournament timing requirements.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- Tennis Rules Section -->
+                <section id="tennis-rules" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-book-open mr-3"></i>Tennis Rules
+                        </h2>
+                        
+                        <div class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">
+                                        <i class="fas fa-list-ol text-blue-600 mr-2"></i>Scoring System
+                                    </h3>
+                                    <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                                        <li><strong>Points:</strong> 0, 15, 30, 40, Game</li>
+                                        <li><strong>Deuce:</strong> 40-40 (must win by 2)</li>
+                                        <li><strong>Advantage:</strong> One point ahead after deuce</li>
+                                        <li><strong>Game:</strong> First to 4 points, win by 2</li>
+                                        <li><strong>Set:</strong> First to 6 games, win by 2</li>
+                                        <li><strong>Match:</strong> Best of 3 sets</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">
+                                        <i class="fas fa-exchange-alt text-green-600 mr-2"></i>Service Rules
+                                    </h3>
+                                    <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                                        <li><strong>Server Rotation:</strong> Alternates every game</li>
+                                        <li><strong>Serving Side:</strong> Left/Right court each point</li>
+                                        <li><strong>First Server:</strong> Player 1 starts</li>
+                                        <li><strong>Change Ends:</strong> Every odd game</li>
+                                        <li><strong>Tiebreak Server:</strong> Special rotation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-yellow-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 dark:text-yellow-300 mb-2">
+                                    <i class="fas fa-trophy mr-2"></i>Winning Conditions
+                                </h4>
+                                <ul class="space-y-1 text-gray-700 dark:text-gray-300">
+                                    <li>Win a game by being first to 4 points with at least a 2-point lead</li>
+                                    <li>Win a set by being first to 6 games with at least a 2-game lead</li>
+                                    <li>Play a tiebreak at 6-6 games (first to 7 points, win by 2)</li>
+                                    <li>Win the match by being first to win 2 sets</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section id="features" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-star mr-3"></i>Key Features
+                        </h2>
+                        
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="feature-card">
+                                <i class="fas fa-bolt text-3xl text-yellow-500 mb-3"></i>
+                                <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Real-time Updates</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Instant score updates with smooth animations and transitions</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <i class="fas fa-mobile-alt text-3xl text-blue-500 mb-3"></i>
+                                <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Responsive Design</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Perfect experience on desktop, tablet, and mobile devices</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <i class="fas fa-universal-access text-3xl text-green-500 mb-3"></i>
+                                <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Accessibility</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Full keyboard navigation and screen reader support</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <i class="fas fa-server text-3xl text-purple-500 mb-3"></i>
+                                <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Server Tracking</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Automatic server rotation and serving side indication</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <i class="fas fa-history text-3xl text-red-500 mb-3"></i>
+                                <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Match History</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Track completed matches and view winners</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <i class="fas fa-code text-3xl text-indigo-500 mb-3"></i>
+                                <h3 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Modern Stack</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Built with Rails 7, Tailwind CSS, and Hotwire</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Troubleshooting Section -->
+                <section id="troubleshooting" class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-wrench mr-3"></i>Troubleshooting
+                        </h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-white">
+                                    <i class="fas fa-question-circle text-blue-600 mr-2"></i>Common Issues
+                                </h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                        <h4 class="font-semibold text-gray-800 dark:text-white mb-2">
+                                            Scoring buttons are disabled
+                                        </h4>
+                                        <p class="text-gray-600 dark:text-gray-400 mb-2">
+                                            This happens when the match is completed. Use "Reset Match" to start a new match.
+                                        </p>
+                                    </div>
+                                    
+                                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                        <h4 class="font-semibold text-gray-800 dark:text-white mb-2">
+                                            Theme doesn't switch
+                                        </h4>
+                                        <p class="text-gray-600 dark:text-gray-400 mb-2">
+                                            Ensure JavaScript is enabled in your browser. Theme switching requires JavaScript.
+                                        </p>
+                                    </div>
+                                    
+                                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                        <h4 class="font-semibold text-gray-800 dark:text-white mb-2">
+                                            Timer doesn't work
+                                        </h4>
+                                        <p class="text-gray-600 dark:text-gray-400 mb-2">
+                                            Check that JavaScript is enabled. The timer is client-side only.
+                                        </p>
+                                    </div>
+                                    
+                                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                        <h4 class="font-semibold text-gray-800 dark:text-white mb-2">
+                                            Scores don't update
+                                        </h4>
+                                        <p class="text-gray-600 dark:text-gray-400 mb-2">
+                                            Check your internet connection. Scores update via AJAX calls to the server.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 dark:text-blue-300 mb-2">
+                                    <i class="fas fa-life-ring mr-2"></i>Need More Help?
+                                </h4>
+                                <p class="text-gray-700 dark:text-gray-300">
+                                    If you encounter issues not covered here, check the application documentation or 
+                                    contact support for assistance.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Reference Section -->
+                <section class="mb-12">
+                    <div class="score-card">
+                        <h2 class="text-3xl font-bold mb-6 text-gray-800 dark:text-white">
+                            <i class="fas fa-bookmark mr-3"></i>Quick Reference
+                        </h2>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">
+                                    <i class="fas fa-mouse-pointer text-green-600 mr-2"></i>Button Functions
+                                </h3>
+                                <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                                    <li><span class="font-semibold text-green-600">Green Button:</span> Add point to player</li>
+                                    <li><span class="font-semibold text-blue-600">Blue Button:</span> New game control</li>
+                                    <li><span class="font-semibold text-red-600">Red Button:</span> Reset match</li>
+                                    <li><span class="font-semibold text-gray-600">Theme Toggle:</span> Switch light/dark mode</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-white">
+                                    <i class="fas fa-keyboard text-blue-600 mr-2"></i>Keyboard Shortcuts
+                                </h3>
+                                <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                                    <li><span class="font-semibold">Tab:</span> Navigate between buttons</li>
+                                    <li><span class="font-semibold">Enter/Space:</span> Activate focused button</li>
+                                    <li><span class="font-semibold">Escape:</span> Cancel current action</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 shadow-md mt-12">
+        <div class="container mx-auto px-4 py-6 text-center text-gray-600 dark:text-gray-400">
+            <p>&copy; 2024 Double Fault - Professional Tennis Scoring System</p>
+            <p class="text-sm mt-2">User Manual Version 1.0</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Print functionality
+        function printManual() {
+            window.print();
+        }
+        
+        // Active section highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.toc a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('bg-green-100', 'dark:bg-gray-700');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('bg-green-100', 'dark:bg-gray-700');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<%= turbo_stream.update "theme-data" do %>
+  <script>
+    // Apply comprehensive theme based on parameter
+    if ('<%= params[:theme] %>' === 'dark') {
+      // Apply dark theme to all elements
+      document.body.style.backgroundColor = '#1f2937';
+      document.body.style.color = '#f3f4f6';
+      
+      const header = document.querySelector('header');
+      if (header) {
+        header.style.backgroundColor = '#374151';
+        header.style.color = '#f9fafb';
+      }
+      
+      const footer = document.querySelector('footer');
+      if (footer) {
+        footer.style.backgroundColor = '#374151';
+        footer.style.color = '#9ca3af';
+      }
+      
+      // Navigation
+      document.querySelectorAll('nav').forEach(el => {
+        el.style.backgroundColor = '#374151';
+        el.style.color = '#f9fafb';
+      });
+      
+      // Cards and containers
+      document.querySelectorAll('.score-card, .bg-white, .bg-gray-50').forEach(el => {
+        el.style.backgroundColor = '#1f2937';
+        el.style.color = '#f9fafb';
+        el.style.borderColor = '#374151';
+      });
+      
+      // All text elements
+      document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(el => {
+        el.style.color = '#f9fafb';
+      });
+      
+      document.querySelectorAll('p, span, div, li, td, th, label, small, strong').forEach(el => {
+        if (!el.closest('header') && !el.closest('footer')) {
+          el.style.color = '#e5e7eb';
+        }
+      });
+      
+      // Buttons
+      document.querySelectorAll('.control-button, .player-button, button').forEach(el => {
+        el.style.backgroundColor = '#22c55e';
+        el.style.color = '#ffffff';
+        el.style.borderColor = '#22c55e';
+      });
+      
+      document.querySelectorAll('.danger-button').forEach(el => {
+        el.style.backgroundColor = '#ef4444';
+        el.style.color = '#ffffff';
+        el.style.borderColor = '#ef4444';
+      });
+      
+      // Theme toggle button
+      const themeBtn = document.getElementById('theme-btn');
+      if (themeBtn) {
+        themeBtn.style.backgroundColor = '#374151';
+        themeBtn.style.color = '#f9fafb';
+        themeBtn.style.borderColor = '#4b5563';
+      }
+      
+      // Form elements
+      document.querySelectorAll('input, textarea, select').forEach(el => {
+        el.style.backgroundColor = '#1f2937';
+        el.style.color = '#f9fafb';
+        el.style.borderColor = '#374151';
+      });
+      
+      // Links
+      document.querySelectorAll('a').forEach(el => {
+        el.style.color = '#3b82f6';
+      });
+      
+      // Accent colors
+      document.querySelectorAll('.text-blue-600, .text-blue-500, .text-blue-700, .text-blue-400').forEach(el => {
+        el.style.color = '#3b82f6';
+      });
+      
+      document.querySelectorAll('.text-green-600, .text-green-500, .text-green-400').forEach(el => {
+        el.style.color = '#22c55e';
+      });
+      
+      document.querySelectorAll('.text-red-600, .text-red-500, .text-red-700, .text-red-400').forEach(el => {
+        el.style.color = '#ef4444';
+      });
+      
+      document.querySelectorAll('.text-yellow-600, .text-yellow-500').forEach(el => {
+        el.style.color = '#eab308';
+      });
+      
+      // Score displays
+      document.querySelectorAll('.score-display, .set-display, .game-display').forEach(el => {
+        el.style.color = '#f9fafb';
+      });
+      
+      // Stopwatch display
+      document.querySelectorAll('.stopwatch-display').forEach(el => {
+        el.style.backgroundColor = '#374151';
+        el.style.color = '#f9fafb';
+        el.style.borderColor = '#4b5563';
+      });
+      
+      // Flash messages
+      document.querySelectorAll('.bg-green-100').forEach(el => {
+        el.style.backgroundColor = 'rgba(34, 197, 94, 0.1)';
+        el.style.color = '#f9fafb';
+        el.style.borderColor = '#22c55e';
+      });
+      
+      document.querySelectorAll('.bg-red-100').forEach(el => {
+        el.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
+        el.style.color = '#f9fafb';
+        el.style.borderColor = '#ef4444';
+      });
+      
+      // Icons
+      document.querySelectorAll('.fas, .far, .fab, svg').forEach(el => {
+        el.style.color = '#f9fafb';
+        el.style.fill = '#f9fafb';
+        el.style.stroke = '#f9fafb';
+      });
+      
+      // Specific icon colors
+      document.querySelectorAll('.text-green-600 .fas, .text-green-500 .fas, .text-green-400 .fas').forEach(el => {
+        el.style.color = '#22c55e';
+      });
+      
+      document.querySelectorAll('.text-blue-600 .fas, .text-blue-500 .fas, .text-blue-700 .fas').forEach(el => {
+        el.style.color = '#3b82f6';
+      });
+      
+      document.querySelectorAll('.text-red-600 .fas, .text-red-500 .fas, .text-red-700 .fas').forEach(el => {
+        el.style.color = '#ef4444';
+      });
+      
+      // Update icons
+      document.getElementById('sun-icon').classList.add('hidden');
+      document.getElementById('moon-icon').classList.remove('hidden');
+    } else {
+      // Apply light theme to all elements
+      document.body.style.backgroundColor = '#f9fafb';
+      document.body.style.color = '#111827';
+      
+      const header = document.querySelector('header');
+      if (header) {
+        header.style.backgroundColor = '#ffffff';
+        header.style.color = '#1f2937';
+      }
+      
+      const footer = document.querySelector('footer');
+      if (footer) {
+        footer.style.backgroundColor = '#ffffff';
+        footer.style.color = '#6b7280';
+      }
+      
+      // Navigation
+      document.querySelectorAll('nav').forEach(el => {
+        el.style.backgroundColor = '#ffffff';
+        el.style.color = '#1f2937';
+      });
+      
+      // Cards and containers
+      document.querySelectorAll('.score-card, .bg-white, .bg-gray-50').forEach(el => {
+        el.style.backgroundColor = '#ffffff';
+        el.style.color = '#111827';
+        el.style.borderColor = '#e5e7eb';
+      });
+      
+      // All text elements
+      document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(el => {
+        el.style.color = '#111827';
+      });
+      
+      document.querySelectorAll('p, span, div, li, td, th, label, small, strong').forEach(el => {
+        if (!el.closest('header') && !el.closest('footer')) {
+          el.style.color = '#374151';
+        }
+      });
+      
+      // Buttons
+      document.querySelectorAll('.control-button, .player-button, button').forEach(el => {
+        el.style.backgroundColor = '#16a34a';
+        el.style.color = '#ffffff';
+        el.style.borderColor = '#16a34a';
+      });
+      
+      document.querySelectorAll('.danger-button').forEach(el => {
+        el.style.backgroundColor = '#dc2626';
+        el.style.color = '#ffffff';
+        el.style.borderColor = '#dc2626';
+      });
+      
+      // Theme toggle button
+      const themeBtn = document.getElementById('theme-btn');
+      if (themeBtn) {
+        themeBtn.style.backgroundColor = '#f3f4f6';
+        themeBtn.style.color = '#111827';
+        themeBtn.style.borderColor = '#d1d5db';
+      }
+      
+      // Form elements
+      document.querySelectorAll('input, textarea, select').forEach(el => {
+        el.style.backgroundColor = '#ffffff';
+        el.style.color = '#111827';
+        el.style.borderColor = '#d1d5db';
+      });
+      
+      // Links
+      document.querySelectorAll('a').forEach(el => {
+        el.style.color = '#2563eb';
+      });
+      
+      // Accent colors
+      document.querySelectorAll('.text-blue-600, .text-blue-500, .text-blue-700, .text-blue-400').forEach(el => {
+        el.style.color = '#2563eb';
+      });
+      
+      document.querySelectorAll('.text-green-600, .text-green-500, .text-green-400').forEach(el => {
+        el.style.color = '#16a34a';
+      });
+      
+      document.querySelectorAll('.text-red-600, .text-red-500, .text-red-700, .text-red-400').forEach(el => {
+        el.style.color = '#dc2626';
+      });
+      
+      document.querySelectorAll('.text-yellow-600, .text-yellow-500').forEach(el => {
+        el.style.color = '#ca8a04';
+      });
+      
+      // Score displays
+      document.querySelectorAll('.score-display, .set-display, .game-display').forEach(el => {
+        el.style.color = '#111827';
+      });
+      
+      // Stopwatch display
+      document.querySelectorAll('.stopwatch-display').forEach(el => {
+        el.style.backgroundColor = '#f3f4f6';
+        el.style.color = '#111827';
+        el.style.borderColor = '#d1d5db';
+      });
+      
+      // Flash messages
+      document.querySelectorAll('.bg-green-100').forEach(el => {
+        el.style.backgroundColor = 'rgba(22, 163, 74, 0.1)';
+        el.style.color = '#111827';
+        el.style.borderColor = '#16a34a';
+      });
+      
+      document.querySelectorAll('.bg-red-100').forEach(el => {
+        el.style.backgroundColor = 'rgba(220, 38, 38, 0.1)';
+        el.style.color = '#111827';
+        el.style.borderColor = '#dc2626';
+      });
+      
+      // Icons
+      document.querySelectorAll('.fas, .far, .fab, svg').forEach(el => {
+        el.style.color = 'inherit';
+        el.style.fill = 'inherit';
+        el.style.stroke = 'inherit';
+      });
+      
+      // Specific icon colors
+      document.querySelectorAll('.text-green-600 .fas, .text-green-500 .fas, .text-green-400 .fas').forEach(el => {
+        el.style.color = '#16a34a';
+      });
+      
+      document.querySelectorAll('.text-blue-600 .fas, .text-blue-500 .fas, .text-blue-700 .fas').forEach(el => {
+        el.style.color = '#2563eb';
+      });
+      
+      document.querySelectorAll('.text-red-600 .fas, .text-red-500 .fas, .text-red-700 .fas').forEach(el => {
+        el.style.color = '#dc2626';
+      });
+      
+      // Update icons
+      document.getElementById('sun-icon').classList.remove('hidden');
+      document.getElementById('moon-icon').classList.add('hidden');
+    }
+  </script>
+<% end %>

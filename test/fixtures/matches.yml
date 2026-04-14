@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  player1_score: MyString
+  player2_score: MyString
+  player1_games: 1
+  player2_games: 1
+  player1_sets: 1
+  player2_sets: 1
+  current_server: MyString
+  serving_side: MyString
+  match_status: MyString
+
+two:
+  player1_score: MyString
+  player2_score: MyString
+  player1_games: 1
+  player2_games: 1
+  player1_sets: 1
+  player2_sets: 1
+  current_server: MyString
+  serving_side: MyString
+  match_status: MyString

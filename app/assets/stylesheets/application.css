@@ -1,0 +1,319 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+@import "tailwind.css";
+
+/* Complete theme system - JavaScript-based with CSS support */
+html[data-theme="dark"] body {
+  background-color: #1f2937 !important;
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="light"] body {
+  background-color: #f9fafb !important;
+  color: #111827 !important;
+}
+
+html[data-theme="dark"] header {
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+}
+
+html[data-theme="light"] header {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+html[data-theme="dark"] footer {
+  background-color: #374151 !important;
+  color: #9ca3af !important;
+}
+
+html[data-theme="light"] footer {
+  background-color: #ffffff !important;
+  color: #6b7280 !important;
+}
+
+html[data-theme="dark"] nav {
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+}
+
+html[data-theme="light"] nav {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+/* Cards and containers */
+html[data-theme="dark"] .score-card,
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-gray-50 {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+}
+
+html[data-theme="light"] .score-card,
+html[data-theme="light"] .bg-white,
+html[data-theme="light"] .bg-gray-50 {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-color: #e5e7eb !important;
+}
+
+/* All text elements */
+html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, 
+html[data-theme="dark"] h4, html[data-theme="dark"] h5, html[data-theme="dark"] h6 {
+  color: #f9fafb !important;
+}
+
+html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3,
+html[data-theme="light"] h4, html[data-theme="light"] h5, html[data-theme="light"] h6 {
+  color: #111827 !important;
+}
+
+html[data-theme="dark"] p, html[data-theme="dark"] span, html[data-theme="dark"] div,
+html[data-theme="dark"] li, html[data-theme="dark"] td, html[data-theme="dark"] th,
+html[data-theme="dark"] label, html[data-theme="dark"] small, html[data-theme="dark"] strong {
+  color: #e5e7eb !important;
+}
+
+html[data-theme="light"] p, html[data-theme="light"] span, html[data-theme="light"] div,
+html[data-theme="light"] li, html[data-theme="light"] td, html[data-theme="light"] th,
+html[data-theme="light"] label, html[data-theme="light"] small, html[data-theme="light"] strong {
+  color: #374151 !important;
+}
+
+/* All buttons */
+html[data-theme="dark"] .control-button,
+html[data-theme="dark"] .player-button,
+html[data-theme="dark"] button {
+  background-color: #22c55e !important;
+  color: #ffffff !important;
+  border-color: #22c55e !important;
+}
+
+html[data-theme="light"] .control-button,
+html[data-theme="light"] .player-button,
+html[data-theme="light"] button {
+  background-color: #16a34a !important;
+  color: #ffffff !important;
+  border-color: #16a34a !important;
+}
+
+html[data-theme="dark"] .danger-button {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #ef4444 !important;
+}
+
+html[data-theme="light"] .danger-button {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #dc2626 !important;
+}
+
+/* Theme toggle button */
+html[data-theme="dark"] #theme-btn {
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+  border-color: #4b5563 !important;
+}
+
+html[data-theme="light"] #theme-btn {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+}
+
+/* All accent colors */
+html[data-theme="dark"] .text-blue-600,
+html[data-theme="dark"] .text-blue-500,
+html[data-theme="dark"] .text-blue-700,
+html[data-theme="dark"] .text-blue-400 {
+  color: #3b82f6 !important;
+}
+
+html[data-theme="light"] .text-blue-600,
+html[data-theme="light"] .text-blue-500,
+html[data-theme="light"] .text-blue-700,
+html[data-theme="light"] .text-blue-400 {
+  color: #2563eb !important;
+}
+
+html[data-theme="dark"] .text-green-600,
+html[data-theme="dark"] .text-green-500,
+html[data-theme="dark"] .text-green-400 {
+  color: #22c55e !important;
+}
+
+html[data-theme="light"] .text-green-600,
+html[data-theme="light"] .text-green-500,
+html[data-theme="light"] .text-green-400 {
+  color: #16a34a !important;
+}
+
+html[data-theme="dark"] .text-red-600,
+html[data-theme="dark"] .text-red-500,
+html[data-theme="dark"] .text-red-700,
+html[data-theme="dark"] .text-red-400 {
+  color: #ef4444 !important;
+}
+
+html[data-theme="light"] .text-red-600,
+html[data-theme="light"] .text-red-500,
+html[data-theme="light"] .text-red-700,
+html[data-theme="light"] .text-red-400 {
+  color: #dc2626 !important;
+}
+
+html[data-theme="dark"] .text-yellow-600,
+html[data-theme="dark"] .text-yellow-500 {
+  color: #eab308 !important;
+}
+
+html[data-theme="light"] .text-yellow-600,
+html[data-theme="light"] .text-yellow-500 {
+  color: #ca8a04 !important;
+}
+
+/* Form elements */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+}
+
+/* Links */
+html[data-theme="dark"] a {
+  color: #3b82f6 !important;
+}
+
+html[data-theme="light"] a {
+  color: #2563eb !important;
+}
+
+/* Flash messages */
+html[data-theme="dark"] .bg-green-100 {
+  background-color: rgba(34, 197, 94, 0.1) !important;
+  color: #f9fafb !important;
+  border-color: #22c55e !important;
+}
+
+html[data-theme="light"] .bg-green-100 {
+  background-color: rgba(22, 163, 74, 0.1) !important;
+  color: #111827 !important;
+  border-color: #16a34a !important;
+}
+
+html[data-theme="dark"] .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  color: #f9fafb !important;
+  border-color: #ef4444 !important;
+}
+
+html[data-theme="light"] .bg-red-100 {
+  background-color: rgba(220, 38, 38, 0.1) !important;
+  color: #111827 !important;
+  border-color: #dc2626 !important;
+}
+
+/* Score displays */
+html[data-theme="dark"] .score-display,
+html[data-theme="dark"] .set-display,
+html[data-theme="dark"] .game-display {
+  color: #f9fafb !important;
+}
+
+html[data-theme="light"] .score-display,
+html[data-theme="light"] .set-display,
+html[data-theme="light"] .game-display {
+  color: #111827 !important;
+}
+
+/* Stopwatch display */
+html[data-theme="dark"] .stopwatch-display {
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+  border-color: #4b5563 !important;
+}
+
+html[data-theme="light"] .stopwatch-display {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+}
+
+/* All icons */
+html[data-theme="dark"] .fas,
+html[data-theme="dark"] .far,
+html[data-theme="dark"] .fab,
+html[data-theme="dark"] svg {
+  color: #f9fafb !important;
+  fill: #f9fafb !important;
+  stroke: #f9fafb !important;
+}
+
+html[data-theme="light"] .fas,
+html[data-theme="light"] .far,
+html[data-theme="light"] .fab,
+html[data-theme="light"] svg {
+  color: inherit !important;
+  fill: inherit !important;
+  stroke: inherit !important;
+}
+
+/* Specific icon colors */
+html[data-theme="dark"] .text-green-600 .fas,
+html[data-theme="dark"] .text-green-500 .fas,
+html[data-theme="dark"] .text-green-400 .fas {
+  color: #22c55e !important;
+}
+
+html[data-theme="light"] .text-green-600 .fas,
+html[data-theme="light"] .text-green-500 .fas,
+html[data-theme="light"] .text-green-400 .fas {
+  color: #16a34a !important;
+}
+
+html[data-theme="dark"] .text-blue-600 .fas,
+html[data-theme="dark"] .text-blue-500 .fas,
+html[data-theme="dark"] .text-blue-700 .fas {
+  color: #3b82f6 !important;
+}
+
+html[data-theme="light"] .text-blue-600 .fas,
+html[data-theme="light"] .text-blue-500 .fas,
+html[data-theme="light"] .text-blue-700 .fas {
+  color: #2563eb !important;
+}
+
+html[data-theme="dark"] .text-red-600 .fas,
+html[data-theme="dark"] .text-red-500 .fas,
+html[data-theme="dark"] .text-red-700 .fas {
+  color: #ef4444 !important;
+}
+
+html[data-theme="light"] .text-red-600 .fas,
+html[data-theme="light"] .text-red-500 .fas,
+html[data-theme="light"] .text-red-700 .fas {
+  color: #dc2626 !important;
+}
